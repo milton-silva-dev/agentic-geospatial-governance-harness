@@ -1,0 +1,21 @@
+﻿name: Agentic Governance Harness CI/CD
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-agent-harness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run Agentic Governance Harness & Homologation Gates
+        run: |
+          python agent_harness_orchestrator.py
+          python -c "import json; d=json.load(open('data/agent_telemetry_report.json', encoding='utf-8')); assert d['approved_count'] == 4 and d['blocked_count'] == 2; print('Homologation & Governance Gates Passed!')"

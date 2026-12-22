@@ -1,0 +1,2 @@
+﻿SELECT domain, skill_name, mcp_tool, COUNT(*) AS total_execucoes, SUM(CASE WHEN status = 'APROVADO_PRODUCAO' THEN 1 ELSE 0 END) AS aprovadas, SUM(CASE WHEN status = 'BLOQUEADO_GOVERNANCA' THEN 1 ELSE 0 END) AS bloqueadas_guardrail, ROUND(AVG(latency_ms), 2) AS latencia_media_ms FROM fact_agent_telemetry GROUP BY domain, skill_name, mcp_tool;
+SELECT request_id, user_role, skill_name, status, violations, latency_ms FROM fact_agent_telemetry WHERE status = 'BLOQUEADO_GOVERNANCA';
